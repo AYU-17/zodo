@@ -1,0 +1,244 @@
+/* Full-screen background */
+.app {
+  min-height: 100vh;
+  position: relative;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") no-repeat center center/cover;
+}
+
+/* Removed overlay that made it light blue */
+
+/* Hero */
+.hero {
+  text-align: center;
+  margin-bottom: 2rem;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.quote {
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+  font-style: italic;
+  opacity: 0.95;
+}
+
+.start-time {
+  margin-top: 0.8rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #ffe082;
+}
+
+/* Progress Bar */
+.progress-container {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  width: 80%;
+  max-width: 500px;
+  margin: 1.5rem auto;
+  height: 25px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.progress-bar {
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  height: 100%;
+  color: white;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 25px;
+  transition: width 0.4s ease;
+}
+
+/* card */
+.card-wrapper {
+  position: relative;
+  display: inline-block;
+  margin: 1rem;
+}
+
+.card-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -5px; 
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 16px;
+  background: linear-gradient(45deg, #ff6a00, #ee0979, #00c6ff, #0072ff);
+  background-size: 400% 400%;
+  z-index: -1;
+  animation: glowing 8s linear infinite;
+}
+
+
+/* Keep card above the glow */
+.card {
+  position: relative;
+  background: white;
+  color: #222;
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+  z-index: 1;
+}
+
+@keyframes glowing {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Countdown badge on top-right corner */
+.countdown-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: linear-gradient(45deg, #ff6a00, #ee0979);
+  color: white;
+  font-weight: bold;
+  padding: 0.5rem 0.8rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  font-size: 0.9rem;
+  z-index: 2;
+  animation: pulse 1.5s infinite;
+}
+
+/* Optional pulsing glow effect */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 8px rgba(255,255,255,0.6);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(255,255,255,0.9);
+  }
+  100% {
+    box-shadow: 0 0 8px rgba(255,255,255,0.6);
+  }
+}
+
+
+.card h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  color: #1e3c72;
+}
+
+.card p {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  z-index: 1;
+}
+
+.btn {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn:disabled {
+  background: gray;
+  cursor: not-allowed;
+}
+
+.success {
+  background: #28a745;
+  color: white;
+}
+
+.success:hover {
+  background: #218838;
+}
+
+.danger {
+  background: #dc3545;
+  color: white;
+}
+
+.danger:hover {
+  background: #c82333;
+}
+
+/* History */
+.history {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 400px;
+  z-index: 1;
+}
+
+.history h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.history-box {
+  background: white;
+  color: black;
+  border-radius: 10px;
+  padding: 1rem;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+
+.history-box ul {
+  list-style-type: disc;
+  padding-left: 1.2rem;
+}
+
+
+.progress-info {
+  text-align: center;
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #1e3c72;
+}
+
+.start-label {
+  margin-top: 0.8rem;
+  font-size: 1rem;
+  color: #1e3c72;
+  font-weight: bold;
+}
+
+.start-label {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffcc00;
+}
+
+
+.next-day-label {
+  font-weight: bold;
+  color: #ffcc00;
+  margin-top: 0.5rem;
+}
